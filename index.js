@@ -34,17 +34,21 @@ app.post('/checkout', (req, res) => {
   }
   console.log(`Starting checkout for user ${userId}...`);
 
-  // CORRECT LOGIC: Loop through every card and process it.
-  userCards.forEach(cardToken => {
-    processPayment(userId, cardToken);
+  // INCORRECT LOGIC: Only get the primary card and process it.
+  const primaryCard = userCards[0];
+  processPayment(userId, primaryCard);
+
+  return res.status(200).json({
+    status: "success",
+    message: "Processed payment for the primary card."
   });
+});
 
   return res.status(200).json({
     status: "success",
     message: `Processed payments for all ${userCards.length} cards.`
   });
-});
 
 app.listen(port, () => {
   console.log(`E-commerce demo app listening at http://localhost:${port}`);
-});
+}); 
